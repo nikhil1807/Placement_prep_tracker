@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+/* ---- Design Tokens ---- */
+:root {
+  /* Dark mode (default) — Deep Slate & Indigo */
+  --bg-app: #0f172a;
+  --bg-header: rgba(15, 23, 42, 0.88);
+  --bg-sidebar: #1e293b;
+  --bg-card: #1e293b;
+  --bg-hover: #334155;
+  --bg-progress: #334155;
+  --bg-table-head: #0f172a;
+  --bg-input: #0f172a;
+
+  --border: #334155;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent: #818cf8;
+  --accent-subtle: rgba(129, 140, 248, 0.1);
+
+  --green: #10b981;
+  --green-subtle: rgba(16, 185, 129, 0.12);
+  --green-row: rgba(16, 185, 129, 0.05);
+  --green-row-hover: rgba(16, 185, 129, 0.09);
+
+  --yellow: #f59e0b;
+  --yellow-subtle: rgba(245, 158, 11, 0.12);
+
+  --red: #ef4444;
+  --red-subtle: rgba(239, 68, 68, 0.12);
+
+  --purple: #8b5cf6;
+  --purple-subtle: rgba(139, 92, 246, 0.12);
+}
+
+/* Light mode — Clean Sky & Indigo */
+[data-theme='light'] {
+  --bg-app: #f8fafc;
+  --bg-header: rgba(248, 250, 252, 0.92);
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-hover: #f1f5f9;
+  --bg-progress: #e2e8f0;
+  --bg-table-head: #f8fafc;
+  --bg-input: #f8fafc;
+
+  --border: #e2e8f0;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --accent: #6366f1;
+  --accent-subtle: rgba(99, 102, 241, 0.08);
+
+  --green: #059669;
+  --green-subtle: rgba(5, 150, 105, 0.1);
+  --green-row: rgba(5, 150, 105, 0.04);
+  --green-row-hover: rgba(5, 150, 105, 0.07);
+
+  --yellow: #d97706;
+  --yellow-subtle: rgba(217, 119, 6, 0.1);
+
+  --red: #dc2626;
+  --red-subtle: rgba(220, 38, 38, 0.1);
+
+  --purple: #7c3aed;
+  --purple-subtle: rgba(124, 58, 237, 0.1);
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+button { font-family: inherit; }
+a { color: inherit; }

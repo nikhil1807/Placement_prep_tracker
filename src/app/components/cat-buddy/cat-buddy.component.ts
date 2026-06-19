@@ -18,8 +18,7 @@ type CatState = 'idle' | 'study' | 'sleep' | 'celebrate';
       [style.transition]="transitionStyle()"
       (click)="onClick()"
       title="Click me for motivation! 🐈">
-      
-      <!-- Speech Bubble -->
+          <!-- Clean speech bubble -->
       @if (bubbleText()) {
         <div class="speech-bubble">
           {{ bubbleText() }}
@@ -27,7 +26,7 @@ type CatState = 'idle' | 'study' | 'sleep' | 'celebrate';
         </div>
       }
       
-      <!-- Cat SVG (Flipped dynamically based on walking direction) -->
+      <!-- Cat SVG -->
       <svg 
         id="cat-buddy-element" 
         viewBox="0 0 100 100" 
@@ -36,18 +35,17 @@ type CatState = 'idle' | 'study' | 'sleep' | 'celebrate';
         [style.transform]="facingLeft() ? 'scaleX(-1)' : 'scaleX(1)'">
         
         @if (isWalking()) {
-          <!-- Side walking view (quadruped walking pose with legs) -->
+          <!-- Side walking view -->
           <g class="cat-walk-group">
-            <!-- Back Left Leg (drawn behind body) -->
+            <!-- Back Left Leg -->
             <line class="leg bl" x1="36" y1="56" x2="36" y2="76" stroke="var(--cat-color)" stroke-width="4.5" stroke-linecap="round" />
-            <!-- Front Right Leg (drawn behind body) -->
+            <!-- Front Right Leg -->
             <line class="leg fr" x1="66" y1="56" x2="66" y2="76" stroke="var(--cat-color)" stroke-width="4.5" stroke-linecap="round" />
             
             <!-- Tail -->
             <path class="cat-tail-side" d="M30 50 C15 45, 10 32, 15 22" fill="none" stroke="var(--cat-color)" stroke-width="5" stroke-linecap="round" />
             
-            <!-- Torso (Chest, back, neck, head) -->
-            <!-- Torso Base -->
+            <!-- Torso -->
             <ellipse cx="50" cy="50" rx="20" ry="12" fill="var(--cat-color)" />
             
             <!-- Neck -->
@@ -60,7 +58,7 @@ type CatState = 'idle' | 'study' | 'sleep' | 'celebrate';
             <polygon points="68 28, 72 17, 75 28" fill="var(--cat-color)" />
             <polygon points="63 30, 65 19, 68 30" fill="var(--cat-color)" />
             
-            <!-- Eye (side view has 1 eye visible) -->
+            <!-- Eye -->
             <circle cx="73" cy="34" r="1.5" fill="var(--cat-detail-color)" />
             
             <!-- Nose -->
@@ -70,19 +68,19 @@ type CatState = 'idle' | 'study' | 'sleep' | 'celebrate';
             <line x1="77" y1="38" x2="84" y2="40" stroke="var(--cat-detail-color)" stroke-width="0.8" />
             <line x1="77" y1="39" x2="83" y2="43" stroke="var(--cat-detail-color)" stroke-width="0.8" />
             
-            <!-- Front Left Leg (drawn in front of body) -->
+            <!-- Front Left Leg -->
             <line class="leg fl" x1="62" y1="56" x2="62" y2="76" stroke="var(--cat-color)" stroke-width="4.5" stroke-linecap="round" />
-            <!-- Back Right Leg (drawn in front of body) -->
+            <!-- Back Right Leg -->
             <line class="leg br" x1="41" y1="56" x2="41" y2="76" stroke="var(--cat-color)" stroke-width="4.5" stroke-linecap="round" />
           </g>
         } @else {
-          <!-- Sitting view (looks at mouse if not sleeping) -->
+          <!-- Sitting view -->
           <!-- Tail -->
           <path class="cat-tail" d="M70 80 Q85 80 80 50 Q75 40 70 45" fill="none" stroke="var(--cat-color)" stroke-width="6" stroke-linecap="round" />
           
           <!-- Body -->
           <path class="cat-body" d="M35 85 C35 55, 65 55, 65 85 Z" fill="var(--cat-color)" />
-          
+
           <!-- Head & Face Group -->
           <g [class.cat-head-group]="state() !== 'sleep'">
             <!-- Ears -->
@@ -112,15 +110,15 @@ type CatState = 'idle' | 'study' | 'sleep' | 'celebrate';
             <path class="cat-mouth" d="M48 51 Q50 52.5 50 51 Q50 52.5 52 51" fill="none" stroke="var(--cat-detail-color)" stroke-width="1.2" stroke-linecap="round" />
             
             @if (state() === 'study') {
-              <!-- Smart Glasses -->
-              <circle class="glasses-frame left" cx="43" cy="44" r="5.2" fill="none" stroke="#f59e0b" stroke-width="1.5" />
-              <circle class="glasses-frame right" cx="57" cy="44" r="5.2" fill="none" stroke="#f59e0b" stroke-width="1.5" />
-              <path class="glasses-bridge" d="M48.2 44 L51.8 44" stroke="#f59e0b" stroke-width="1.5" />
+              <!-- Round Glasses -->
+              <circle class="glasses-frame left" cx="43" cy="44" r="5.2" fill="none" stroke="var(--glasses-color)" stroke-width="1.5" />
+              <circle class="glasses-frame right" cx="57" cy="44" r="5.2" fill="none" stroke="var(--glasses-color)" stroke-width="1.5" />
+              <path class="glasses-bridge" d="M48.2 44 L51.8 44" stroke="var(--glasses-color)" stroke-width="1.5" />
             }
           </g>
           
           @if (state() === 'study') {
-            <!-- Mini Book in front of cat -->
+            <!-- Mini Book -->
             <g class="mini-book-group">
               <path class="study-book" d="M 36 82 Q 50 78 64 82 L 62 90 Q 50 86 38 90 Z" fill="var(--accent)" stroke="#ffffff" stroke-width="0.8" />
               <path class="study-book-pages" d="M 50 80 L 50 88" stroke="#ffffff" stroke-width="0.8" />
@@ -165,24 +163,23 @@ type CatState = 'idle' | 'study' | 'sleep' | 'celebrate';
     }
     
     .cat-container:hover {
-      transform: scale(1.06);
+      transform: scale(1.05);
     }
     
     .cat-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
       transition: transform 0.3s ease-in-out;
       transform-origin: center;
     }
     
-    /* Design Colors */
     #cat-buddy-element {
-      --cat-color: var(--accent);
-      --cat-detail-color: var(--bg-app);
-      --cat-eye-color: var(--bg-app);
-      --glasses-color: #f59e0b;
+      --cat-color: #cbd5e1;
+      --cat-detail-color: #475569;
+      --cat-eye-color: #1e293b;
+      --glasses-color: var(--accent);
       --book-bg: var(--accent);
       --book-border: #ffffff;
       
@@ -190,7 +187,7 @@ type CatState = 'idle' | 'study' | 'sleep' | 'celebrate';
       --mouse-y: 0;
     }
     
-    /* Normal Breathing Animations for Sitting view */
+    /* Breathing Animations */
     .cat-body, .cat-head, .cat-ear {
       transform-origin: 50px 85px;
       animation: breathe 3s infinite ease-in-out;
@@ -208,7 +205,7 @@ type CatState = 'idle' | 'study' | 'sleep' | 'celebrate';
     
     @keyframes wag {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-12deg) skewX(-2deg); }
+      50% { transform: rotate(-10deg) skewX(-2deg); }
     }
     
     .cat-eye-bg, .cat-pupil {
@@ -285,20 +282,22 @@ type CatState = 'idle' | 'study' | 'sleep' | 'celebrate';
       100% { transform: scale(1); }
     }
     
-    /* Speech Bubble */
+    /* Frosted Speech Bubble */
     .speech-bubble {
       position: absolute;
       bottom: 85px;
       right: 50%;
       transform: translateX(50%);
       background: var(--bg-card);
-      border: 1px solid var(--accent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 0.5rem 0.75rem;
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--text-primary);
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
       white-space: nowrap;
       pointer-events: none;
       animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
@@ -313,8 +312,8 @@ type CatState = 'idle' | 'study' | 'sleep' | 'celebrate';
       width: 10px;
       height: 10px;
       background: var(--bg-card);
-      border-right: 1px solid var(--accent);
-      border-bottom: 1px solid var(--accent);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
     
     @keyframes popIn {
@@ -332,8 +331,8 @@ type CatState = 'idle' | 'study' | 'sleep' | 'celebrate';
     
     .zzz {
       position: absolute;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
+      font-family: inherit;
+      font-weight: 600;
       color: var(--accent);
       opacity: 0;
     }

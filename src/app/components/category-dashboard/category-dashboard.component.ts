@@ -18,7 +18,7 @@ import { Category } from '../../models/dsa.models';
       <div class="dashboard-layout">
         <div class="main-content">
           <div class="stats-overview">
-            <div class="stat-box total">
+            <div class="stat-box total tech-card">
               <div class="stat-info">
                 <span class="stat-label">Overall Progress</span>
                 <span class="stat-value">{{ overallStats().done }} / {{ overallStats().total }}</span>
@@ -32,19 +32,19 @@ import { Category } from '../../models/dsa.models';
             </div>
             
             <div class="breakdown-grid">
-              <div class="mini-stat done">
+              <div class="mini-stat done tech-card">
                 <span class="ms-label">Solved</span>
                 <span class="ms-value">{{ overallStats().done }}</span>
               </div>
-              <div class="mini-stat inprog">
+              <div class="mini-stat inprog tech-card">
                 <span class="ms-label">InProgress</span>
                 <span class="ms-value">{{ overallStats().inProgress }}</span>
               </div>
-              <div class="mini-stat revisit">
+              <div class="mini-stat revisit tech-card">
                 <span class="ms-label">Revisit</span>
                 <span class="ms-value">{{ overallStats().revisit }}</span>
               </div>
-              <div class="mini-stat pending">
+              <div class="mini-stat pending tech-card">
                 <span class="ms-label">Pending</span>
                 <span class="ms-value">{{ overallStats().total - overallStats().done - overallStats().inProgress - overallStats().revisit }}</span>
               </div>
@@ -58,7 +58,7 @@ import { Category } from '../../models/dsa.models';
 
           <div class="categories-grid">
             @for (category of categoryStats(); track category.category) {
-              <div class="category-card" [class.completed]="category.percentage === 100" (click)="exploreCategory(category.category)">
+              <div class="category-card tech-card" [class.completed]="category.percentage === 100" (click)="exploreCategory(category.category)">
                 <div class="card-bg-icon">{{ getCategoryIcon(category.category) }}</div>
                 <div class="card-content">
                   <div class="card-header">
@@ -92,7 +92,7 @@ import { Category } from '../../models/dsa.models';
           </div>
         </div>
 
-        <aside class="dashboard-sidebar">
+        <aside class="dashboard-sidebar tech-card">
           <div class="sidebar-header">
             <h2 class="sidebar-title">Activity Log</h2>
           </div>
@@ -149,22 +149,18 @@ import { Category } from '../../models/dsa.models';
       max-width: 1600px;
       margin: 0 auto;
       min-height: 100vh;
-      background-image: radial-gradient(circle at top right, var(--accent-subtle), transparent 500px),
-                        radial-gradient(circle at bottom left, var(--green-subtle), transparent 500px);
-      background-color: var(--bg-app);
-      background-attachment: fixed;
     }
     .dashboard-header {
       margin-bottom: 3.5rem;
       text-align: center;
     }
     .dashboard-title {
-      font-size: 2.5rem;
+      font-size: 2.2rem;
       font-weight: 800;
       color: var(--text-primary);
       margin: 0 0 0.75rem;
-      letter-spacing: -0.05em;
-      background: linear-gradient(to right, var(--text-primary), var(--accent));
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 40%, var(--text-secondary) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -190,10 +186,6 @@ import { Category } from '../../models/dsa.models';
     }
     .stat-box {
       padding: 2rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
@@ -205,8 +197,8 @@ import { Category } from '../../models/dsa.models';
       position: absolute;
       top: 0; right: 0; width: 150px; height: 150px;
       background: var(--accent);
-      filter: blur(100px);
-      opacity: 0.1;
+      filter: blur(120px);
+      opacity: 0.08;
       pointer-events: none;
     }
     .stat-info { display: flex; flex-direction: column; gap: 0.25rem; }
@@ -214,9 +206,9 @@ import { Category } from '../../models/dsa.models';
     .stat-value { font-size: 2.5rem; font-weight: 800; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; }
     
     .stat-visual { display: flex; flex-direction: column; gap: 0.75rem; }
-    .stat-bar { height: 12px; background: var(--bg-progress); border-radius: 99px; overflow: hidden; }
-    .stat-fill { height: 100%; background: linear-gradient(to right, var(--accent), var(--purple)); border-radius: 99px; transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .stat-percentage { font-size: 0.9rem; font-weight: 600; color: var(--accent); align-self: flex-end; }
+    .stat-bar { height: 8px; background: var(--bg-progress); border-radius: 99px; overflow: hidden; }
+    .stat-fill { height: 100%; background: linear-gradient(to right, var(--accent), var(--pink)); border-radius: 99px; transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .stat-percentage { font-size: 0.9rem; font-weight: 700; color: var(--accent); align-self: flex-end; }
 
     .breakdown-grid {
       display: grid;
@@ -225,15 +217,11 @@ import { Category } from '../../models/dsa.models';
     }
     .mini-stat {
       padding: 1.25rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
-      transition: transform 0.2s;
+      transition: all 0.25s ease;
     }
-    .mini-stat:hover { transform: translateY(-2px); }
     .ms-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
     .ms-value { font-size: 1.5rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
     .mini-stat.done .ms-value { color: var(--green); }
@@ -247,7 +235,7 @@ import { Category } from '../../models/dsa.models';
       gap: 1.5rem;
       margin-bottom: 2.5rem;
     }
-    .section-title { font-size: 1.2rem; font-weight: 800; color: var(--text-primary); white-space: nowrap; margin: 0; }
+    .section-title { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; margin: 0; letter-spacing: 0.05em; }
     .title-line { height: 1px; flex: 1; background: linear-gradient(to right, var(--border), transparent); }
 
     .categories-grid {
@@ -258,32 +246,24 @@ import { Category } from '../../models/dsa.models';
     .category-card {
       position: relative;
       padding: 1.75rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
       cursor: pointer;
       overflow: hidden;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .category-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-      box-shadow: 0 15px 30px -10px rgba(0,0,0,0.3);
     }
     .card-bg-icon {
       position: absolute;
       top: -10px; right: -10px;
       font-size: 6rem;
-      opacity: 0.03;
+      opacity: 0.02;
       transform: rotate(15deg);
       pointer-events: none;
       transition: all 0.3s;
     }
-    .category-card:hover .card-bg-icon { opacity: 0.08; transform: rotate(0deg) scale(1.1); }
+    .category-card:hover .card-bg-icon { opacity: 0.05; transform: rotate(0deg) scale(1.05); color: var(--accent); }
     
     .card-content { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 1.25rem; }
     .card-header { display: flex; flex-direction: column; gap: 0.25rem; }
-    .category-name { font-size: 1.2rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em; line-height: 1.2; }
+    .category-name { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em; line-height: 1.2; }
     .category-count { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
 
     .category-progress { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -291,7 +271,7 @@ import { Category } from '../../models/dsa.models';
     .progress-pct { font-size: 1.5rem; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; line-height: 1; }
     .progress-count { font-size: 0.75rem; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; }
     .progress-bar { height: 6px; background: var(--bg-progress); border-radius: 99px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.8s ease-out; }
+    .progress-fill { height: 100%; background: linear-gradient(to right, var(--accent), var(--pink)); border-radius: 99px; transition: width 0.8s ease-out; }
 
     .status-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .tag {
@@ -312,7 +292,7 @@ import { Category } from '../../models/dsa.models';
       align-items: center;
       gap: 0.5rem;
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.85rem;
       opacity: 0;
       transform: translateX(-10px);
@@ -320,26 +300,23 @@ import { Category } from '../../models/dsa.models';
     }
     .category-card:hover .card-footer { opacity: 1; transform: translateX(0); }
 
-    .category-card.completed { border-color: var(--green); }
+    .category-card.completed { border-color: var(--green) !important; }
     .category-card.completed .progress-pct { color: var(--green); }
     .category-card.completed .progress-fill { background: var(--green); }
 
     /* SIDEBAR ACTIVITY LOG */
     .dashboard-sidebar {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.5rem;
       position: sticky;
       top: 100px;
       max-height: calc(100vh - 120px);
       overflow-y: auto;
+      padding: 1.5rem;
     }
     .dashboard-sidebar::-webkit-scrollbar { width: 4px; }
     .dashboard-sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
     
     .sidebar-header { margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
-    .sidebar-title { font-size: 1.1rem; font-weight: 800; color: var(--text-primary); margin: 0; }
+    .sidebar-title { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0; letter-spacing: 0.05em; }
     
     .activity-calendar {
       margin-bottom: 1.5rem;
@@ -359,12 +336,13 @@ import { Category } from '../../models/dsa.models';
     .cal-day {
       width: 12px;
       height: 12px;
-      border-radius: 2px;
+      border-radius: 3px;
       background: var(--bg-progress);
+      transition: all 0.2s ease;
     }
-    .cal-day.level-1 { background: rgba(16, 185, 129, 0.3); }
-    .cal-day.level-2 { background: rgba(16, 185, 129, 0.55); }
-    .cal-day.level-3 { background: rgba(16, 185, 129, 0.8); }
+    .cal-day.level-1 { background: rgba(16, 185, 129, 0.25); }
+    .cal-day.level-2 { background: rgba(16, 185, 129, 0.5); }
+    .cal-day.level-3 { background: rgba(16, 185, 129, 0.75); }
     .cal-day.level-4 { background: var(--green); }
     
     .calendar-legend {
@@ -422,7 +400,7 @@ import { Category } from '../../models/dsa.models';
       margin-top: 0.1rem;
       position: absolute;
       left: -1.45rem;
-      background: var(--bg-card);
+      background: var(--bg-app);
       padding: 0.2rem 0;
     }
     .item-details { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }

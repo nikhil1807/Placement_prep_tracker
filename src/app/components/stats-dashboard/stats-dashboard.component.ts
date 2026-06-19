@@ -12,7 +12,7 @@ import { Category } from '../../models/dsa.models';
     <div class="dashboard">
       <button class="back-btn" (click)="goBack()">← All Categories</button>
 
-      <div class="dash-hero">
+      <div class="dash-hero tech-card">
         <h2 class="dash-title">{{ category() }} Progress</h2>
         <p class="dash-sub">{{ categoryTopics().length }} topics · Track every problem in this category</p>
         <div class="overall-ring-row">
@@ -44,21 +44,21 @@ import { Category } from '../../models/dsa.models';
       <div class="diff-section">
         <h3 class="section-title">By Difficulty</h3>
         <div class="diff-cards">
-          <div class="diff-card easy">
+          <div class="diff-card easy tech-card">
             <div class="diff-card-top">
               <span class="diff-card-label">Easy</span>
               <span class="diff-card-val">{{ stats().easyDone }}/{{ stats().easy }}</span>
             </div>
             <div class="diff-bar"><div class="diff-bar-fill" [style.width.%]="easyPct()"></div></div>
           </div>
-          <div class="diff-card medium">
+          <div class="diff-card medium tech-card">
             <div class="diff-card-top">
               <span class="diff-card-label">Medium</span>
               <span class="diff-card-val">{{ stats().mediumDone }}/{{ stats().medium }}</span>
             </div>
             <div class="diff-bar"><div class="diff-bar-fill" [style.width.%]="medPct()"></div></div>
           </div>
-          <div class="diff-card hard">
+          <div class="diff-card hard tech-card">
             <div class="diff-card-top">
               <span class="diff-card-label">Hard</span>
               <span class="diff-card-val">{{ stats().hardDone }}/{{ stats().hard }}</span>
@@ -100,7 +100,7 @@ import { Category } from '../../models/dsa.models';
     </div>
 
     <ng-template #topicCard let-topic="topic">
-      <button class="topic-card" (click)="exploreTopic(topic.id)">
+      <button class="topic-card tech-card" (click)="exploreTopic(topic.id)">
         <div class="tc-top">
           <span class="tc-icon">{{ topic.icon }}</span>
           <span class="tc-pct" [class.complete]="getStats(topic.id).done === getStats(topic.id).total && getStats(topic.id).total > 0">{{ getStats(topic.id).total > 0 ? (getStats(topic.id).done / getStats(topic.id).total * 100 | number:'1.0-0') : 0 }}%</span>
@@ -121,26 +121,38 @@ import { Category } from '../../models/dsa.models';
       gap: 0.35rem;
       padding: 0.5rem 0.85rem;
       margin-bottom: 1.5rem;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--text-secondary);
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      font-family: inherit;
+      transition: all 0.2s ease;
     }
     .back-btn:hover {
       border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-subtle);
+      color: var(--text-primary);
+      background: var(--bg-hover);
+      transform: translateY(-1px);
     }
-    .dash-hero { margin-bottom: 2.5rem; }
-    .dash-title { font-size: 1.8rem; font-weight: 800; color: var(--text-primary); margin: 0 0 0.25rem; letter-spacing: -0.04em; }
+    .dash-hero {
+      margin-bottom: 2.5rem;
+      padding: 1.5rem;
+      position: relative;
+    }
+    .dash-title { font-size: 1.8rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.25rem; letter-spacing: -0.02em; }
     .dash-sub { color: var(--text-muted); margin: 0 0 1.5rem; font-size: 0.9rem; }
     .overall-ring-row { display: flex; align-items: center; gap: 2rem; }
     .ring-container { position: relative; width: 120px; height: 120px; flex-shrink: 0; }
-    .ring-svg { width: 120px; height: 120px; }
+    .ring-svg { 
+      width: 120px; 
+      height: 120px; 
+      filter: drop-shadow(0 4px 10px rgba(99, 102, 241, 0.15));
+    }
     .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .ring-val { font-size: 1.4rem; font-weight: 800; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; line-height: 1; }
     .ring-lbl { font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
@@ -155,53 +167,56 @@ import { Category } from '../../models/dsa.models';
     .count-val { font-size: 0.85rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--text-primary); }
     .count-divider { height: 1px; background: var(--border); margin: 0.2rem 0; }
     .count-row.total .count-label { font-weight: 600; color: var(--text-primary); }
-
+ 
     .section-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin: 0 0 1rem; }
     .learning-title { color: var(--accent); }
     .practice-title { color: var(--green); }
     
     .track-container { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
     .track-column { display: flex; flex-direction: column; }
-
+ 
     .diff-section { margin-bottom: 2.5rem; }
     .diff-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    .diff-card { padding: 1rem 1.25rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-card); }
+    .diff-card { 
+      padding: 1rem 1.25rem; 
+      transition: all 0.25s ease;
+    }
+    .diff-card:hover {
+      transform: translateY(-2px);
+    }
     .diff-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
-    .diff-card-label { font-size: 0.8rem; font-weight: 600; }
+    .diff-card-label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
     .diff-card-val { font-size: 1rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
     .diff-bar { height: 6px; background: var(--bg-progress); border-radius: 99px; overflow: hidden; }
     .diff-bar-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
     .diff-card.easy .diff-card-label { color: var(--green); }
     .diff-card.easy .diff-card-val { color: var(--green); }
-    .diff-card.easy .diff-bar-fill { background: var(--green); }
     .diff-card.medium .diff-card-label { color: var(--yellow); }
     .diff-card.medium .diff-card-val { color: var(--yellow); }
-    .diff-card.medium .diff-bar-fill { background: var(--yellow); }
     .diff-card.hard .diff-card-label { color: var(--red); }
     .diff-card.hard .diff-card-val { color: var(--red); }
-    .diff-card.hard .diff-bar-fill { background: var(--red); }
-
+ 
     .topics-section { margin-bottom: 2rem; }
     .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; }
     .topic-card {
       padding: 1rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
       cursor: pointer;
       text-align: left;
-      transition: all 0.15s;
+      transition: all 0.25s ease;
     }
-    .topic-card:hover { border-color: var(--accent); background: var(--accent-subtle); transform: translateY(-1px); }
+    .topic-card:hover { 
+      border-color: var(--accent) !important; 
+      background: var(--bg-hover) !important; 
+    }
     .tc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
     .tc-icon { font-size: 1.3rem; }
     .tc-pct { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
     .tc-pct.complete { color: var(--green); }
-    .tc-name { font-size: 0.78rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.5rem; line-height: 1.3; }
+    .tc-name { font-size: 0.78rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.5rem; line-height: 1.3; }
     .tc-bar { height: 4px; background: var(--bg-progress); border-radius: 99px; overflow: hidden; margin-bottom: 0.35rem; }
     .tc-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.4s ease; }
     .tc-count { font-size: 0.65rem; color: var(--text-muted); margin: 0; font-family: 'JetBrains Mono', monospace; }
-
+ 
     @media (max-width: 900px) {
       .track-container { grid-template-columns: 1fr; }
       .dashboard { padding: 1.5rem; }

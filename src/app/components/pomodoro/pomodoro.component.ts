@@ -9,7 +9,7 @@ type TimerMode = 'focus' | 'short' | 'long';
   imports: [CommonModule],
   template: `
     <div class="timer-page-wrapper">
-      <div class="pomodoro-card" [class]="mode()">
+      <div class="pomodoro-card tech-card" [class]="mode()" [class.running]="isRunning()">
         <div class="timer-modes">
           <button (click)="setMode('focus')" [class.active]="mode() === 'focus'">Focus</button>
           <button (click)="setMode('short')" [class.active]="mode() === 'short'">Short Break</button>
@@ -18,8 +18,22 @@ type TimerMode = 'focus' | 'short' | 'long';
 
         <div class="timer-display">
           <svg viewBox="0 0 100 100" class="progress-ring">
+            <defs>
+              <linearGradient id="ring-grad-focus" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent)" />
+                <stop offset="100%" stop-color="var(--pink)" />
+              </linearGradient>
+              <linearGradient id="ring-grad-short" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--green)" />
+                <stop offset="100%" stop-color="var(--accent)" />
+              </linearGradient>
+              <linearGradient id="ring-grad-long" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--purple)" />
+                <stop offset="100%" stop-color="var(--pink)" />
+              </linearGradient>
+            </defs>
             <circle cx="50" cy="50" r="45" fill="none" stroke="var(--bg-progress)" stroke-width="4"/>
-            <circle cx="50" cy="50" r="45" fill="none" stroke="var(--accent)" stroke-width="4"
+            <circle cx="50" cy="50" r="45" fill="none" [attr.stroke]="ringGradient()" stroke-width="4"
               [attr.stroke-dasharray]="circumference"
               [attr.stroke-dashoffset]="dashOffset()"
               stroke-linecap="round"
@@ -50,66 +64,70 @@ type TimerMode = 'focus' | 'short' | 'long';
   `,
   styles: [`
     .timer-page-wrapper {
-      min-height: calc(100vh - 64px); /* Account for header if present, otherwise just centers */
+      min-height: calc(100vh - 64px);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--bg-app);
       padding: 2rem;
     }
     .pomodoro-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 2rem;
+      padding: 3.5rem 2.5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.5rem;
-      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+      gap: 2.2rem;
+      height: 100%;
+      min-width: 340px;
       position: relative;
       overflow: hidden;
-      height: 100%;
     }
     .pomodoro-card::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at top right, var(--accent-subtle), transparent 150px);
-      opacity: 0.5;
+      background: radial-gradient(circle at top right, var(--accent-subtle), transparent 200px);
+      opacity: 0.4;
+      pointer-events: none;
     }
 
     .timer-modes {
       display: flex;
-      gap: 0.5rem;
-      background: var(--bg-app);
+      gap: 0.35rem;
+      background: rgba(0, 0, 0, 0.15);
       padding: 0.3rem;
       border-radius: 12px;
       position: relative;
       z-index: 1;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     .timer-modes button {
-      padding: 0.5rem 1rem;
-      border: none;
+      padding: 0.5rem 1.1rem;
+      border: 1px solid transparent;
       background: transparent;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
       border-radius: 8px;
-      transition: all 0.2s;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .timer-modes button:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
     }
     .timer-modes button.active {
-      background: var(--bg-card);
-      color: var(--accent);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--accent-subtle);
     }
 
     .timer-display {
       position: relative;
-      width: 180px;
-      height: 180px;
+      width: 190px;
+      height: 190px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -119,17 +137,21 @@ type TimerMode = 'focus' | 'short' | 'long';
       inset: 0;
       width: 100%;
       height: 100%;
+      filter: drop-shadow(0 4px 12px var(--accent-subtle));
+      transition: filter 0.3s ease;
     }
+
     .time-text {
       display: flex;
       align-items: baseline;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 3rem;
-      font-weight: 800;
+      font-size: 3.4rem;
+      font-weight: 700;
       color: var(--text-primary);
       z-index: 1;
+      letter-spacing: -0.02em;
     }
-    .separator { opacity: 0.5; font-size: 2.5rem; margin: 0 2px; }
+    .separator { opacity: 0.35; font-size: 2.8rem; margin: 0 2px; }
 
     .timer-controls {
       display: flex;
@@ -138,38 +160,44 @@ type TimerMode = 'focus' | 'short' | 'long';
       z-index: 1;
     }
     .control-btn.main {
-      padding: 0.75rem 2.5rem;
+      padding: 0.75rem 2.75rem;
       border-radius: 12px;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       background: var(--accent);
-      color: white;
-      font-weight: 800;
-      letter-spacing: 0.1em;
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 10px 20px -5px var(--accent-subtle);
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: 0 4px 15px var(--accent-subtle);
     }
     .control-btn.main:hover {
       transform: translateY(-2px);
-      filter: brightness(1.1);
+      background: var(--pink);
+      box-shadow: 0 8px 20px rgba(167, 139, 250, 0.2);
     }
     .control-btn.reset {
       width: 44px;
       height: 44px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--bg-app);
-      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text-secondary);
       font-size: 1.2rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
     }
     .control-btn.reset:hover {
       background: var(--bg-hover);
       color: var(--text-primary);
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
 
     .timer-footer {
@@ -181,7 +209,7 @@ type TimerMode = 'focus' | 'short' | 'long';
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
     }
     .mode-desc {
       font-size: 0.85rem;
@@ -190,9 +218,22 @@ type TimerMode = 'focus' | 'short' | 'long';
       font-weight: 500;
     }
 
-    /* Mode Colors */
-    .pomodoro-card.short { --accent: var(--green); --accent-subtle: var(--green-subtle); }
-    .pomodoro-card.long { --accent: var(--purple); --accent-subtle: var(--purple-subtle); }
+    /* Mode Colors override variables mapping to standard palette */
+    .pomodoro-card.focus {
+      --accent: #6366f1;
+      --accent-subtle: rgba(99, 102, 241, 0.1);
+      --pink: #a78bfa;
+    }
+    .pomodoro-card.short {
+      --accent: var(--green);
+      --accent-subtle: var(--green-subtle);
+      --pink: #6366f1;
+    }
+    .pomodoro-card.long {
+      --accent: var(--purple);
+      --accent-subtle: var(--purple-subtle);
+      --pink: #a78bfa;
+    }
   `]
 })
 export class PomodoroTimerComponent implements OnDestroy {
@@ -200,6 +241,14 @@ export class PomodoroTimerComponent implements OnDestroy {
   isRunning = signal(false);
   timeLeft = signal(25 * 60);
   sessions = signal(1);
+
+  ringGradient = computed(() => {
+    switch (this.mode()) {
+      case 'focus': return 'url(#ring-grad-focus)';
+      case 'short': return 'url(#ring-grad-short)';
+      case 'long': return 'url(#ring-grad-long)';
+    }
+  });
 
   constructor() {
     effect(() => {

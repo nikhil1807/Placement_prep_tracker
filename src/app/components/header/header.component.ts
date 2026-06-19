@@ -64,7 +64,9 @@ import { ThemeService } from '../../services/theme.service';
       height: 64px;
       background: var(--bg-header);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
     }
     .header-left { display: flex; align-items: center; gap: 1rem; }
     .header-right { display: flex; align-items: center; gap: 1.5rem; }
@@ -74,39 +76,39 @@ import { ThemeService } from '../../services/theme.service';
       align-items: center;
       gap: 0.4rem;
       text-decoration: none;
-      padding: 0.4rem 0.75rem;
-      border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 99px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-primary);
-      transition: all 0.2s;
+      transition: all 0.2s ease;
       font-size: 0.8rem;
       font-weight: 600;
     }
     .timer-link:hover {
-      background: var(--accent-subtle);
+      background: var(--bg-hover);
       border-color: var(--accent);
-      color: var(--accent);
       transform: translateY(-1px);
     }
     .icon-btn {
-      background: transparent;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 99px;
       padding: 0.5rem;
       cursor: pointer;
-      font-size: 1.2rem;
-      transition: all 0.2s;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       color: var(--text-primary);
     }
     .icon-btn:hover {
-      background: var(--accent-subtle);
+      background: var(--bg-hover);
       border-color: var(--accent);
+      transform: translateY(-1px);
     }
     .logo-mark {
       font-size: 1.6rem;
@@ -134,7 +136,7 @@ import { ThemeService } from '../../services/theme.service';
       flex-direction: column;
       align-items: center;
       padding: 0.3rem 0.75rem;
-      border-radius: 8px;
+      border-radius: 12px;
       min-width: 60px;
       border: 1px solid var(--border);
       background: var(--bg-card);

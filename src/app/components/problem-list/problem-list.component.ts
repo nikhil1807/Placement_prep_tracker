@@ -137,42 +137,46 @@ type FilterStatus = 'All' | Status;
     }
   `,
   styles: [`
-    .problem-list { padding: 2rem; max-width: 900px; margin: 0 auto; }
+    .problem-list { padding: 2rem; max-width: 950px; margin: 0 auto; }
     .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
       padding: 0.5rem 0.85rem;
       margin-bottom: 1.5rem;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--text-secondary);
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      font-family: inherit;
+      transition: all 0.2s ease;
     }
     .back-btn:hover {
       border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-subtle);
+      color: var(--text-primary);
+      background: var(--bg-hover);
+      transform: translateY(-1px);
     }
 
     /* Topic Header */
-    .topic-header { margin-bottom: 1.5rem; }
-    .topic-hero { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-    .topic-big-icon { font-size: 2.5rem; }
-    .topic-title { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.25rem; letter-spacing: -0.03em; }
-    .topic-desc { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+    .topic-header { margin-bottom: 2rem; }
+    .topic-hero { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
+    .topic-big-icon { font-size: 2.6rem; }
+    .topic-title { font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.25rem; letter-spacing: -0.02em; }
+    .topic-desc { font-size: 0.9rem; color: var(--text-secondary); margin: 0; }
 
-    .mini-progress-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .mini-progress-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem; }
     .mini-progress-bar { flex: 1; height: 6px; background: var(--bg-progress); border-radius: 99px; overflow: hidden; }
-    .mini-progress-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.4s ease; }
+    .mini-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent) 0%, var(--pink) 100%) !important; border-radius: 99px; transition: width 0.4s ease; }
     .mini-progress-label { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; font-family: 'JetBrains Mono', monospace; }
 
     .diff-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .diff-badge { font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+    .diff-badge { font-size: 0.72rem; padding: 0.25rem 0.65rem; border-radius: 8px; font-weight: 600; font-family: 'JetBrains Mono', monospace; border: 1px solid var(--border); }
     .diff-badge.easy { background: var(--green-subtle); color: var(--green); }
     .diff-badge.medium { background: var(--yellow-subtle); color: var(--yellow); }
     .diff-badge.hard { background: var(--red-subtle); color: var(--red); }
@@ -183,39 +187,49 @@ type FilterStatus = 'All' | Status;
       display: flex;
       align-items: center;
       gap: 1.5rem;
-      padding: 0.75rem 1rem;
+      padding: 0.75rem 1.25rem;
       background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
       flex-wrap: wrap;
     }
     .filter-group { display: flex; align-items: center; gap: 0.5rem; }
-    .filter-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
-    .filter-btns { display: flex; gap: 4px; }
+    .filter-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+    .filter-btns { display: flex; gap: 6px; }
     .filter-btn {
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
+      padding: 0.3rem 0.85rem;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--text-secondary);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.12s;
+      transition: all 0.2s ease;
     }
-    .filter-btn:hover { background: var(--bg-hover); }
-    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .filter-count { margin-left: auto; font-size: 0.7rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+    .filter-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .filter-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); box-shadow: 0 4px 12px var(--accent-subtle); }
+    .filter-count { margin-left: auto; font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
 
     /* Table */
-    .problems-table { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .problems-table { 
+      border: 1px solid var(--border); 
+      border-radius: 16px; 
+      overflow: hidden; 
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
     .table-header {
       display: grid;
       grid-template-columns: 48px 1fr 90px 140px;
-      padding: 0.6rem 1rem;
+      padding: 0.9rem 1.25rem;
       background: var(--bg-table-head);
       border-bottom: 1px solid var(--border);
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -225,9 +239,9 @@ type FilterStatus = 'All' | Status;
       display: grid;
       grid-template-columns: 48px 1fr 90px 140px;
       align-items: center;
-      padding: 0.7rem 1rem;
+      padding: 0.9rem 1.25rem;
       border-bottom: 1px solid var(--border);
-      transition: background 0.12s;
+      transition: all 0.2s ease;
       position: relative;
     }
     .problem-row:last-child { border-bottom: none; }
@@ -237,30 +251,30 @@ type FilterStatus = 'All' | Status;
     .problem-row.expanded { grid-template-columns: 48px 1fr 90px 140px; }
     .notes-drawer {
       grid-column: 1 / -1;
-      padding: 0.75rem 0 0.25rem;
+      padding: 0.85rem 0 0.25rem;
       border-top: 1px dashed var(--border);
       margin-top: 0.5rem;
     }
 
     /* Status dot */
     .status-dot {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       background: transparent;
       cursor: pointer;
       font-size: 0.75rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s;
+      transition: all 0.2s ease;
       color: var(--text-muted);
     }
-    .status-dot.done { background: var(--green); border-color: var(--green); color: #fff; }
+    .status-dot:hover { transform: scale(1.1); border-color: var(--accent); }
+    .status-dot.done { background: var(--green); border-color: var(--green); color: #ffffff; }
     .status-dot.in-progress { background: var(--yellow-subtle); border-color: var(--yellow); color: var(--yellow); }
     .status-dot.revisit { background: var(--purple-subtle); border-color: var(--purple); color: var(--purple); }
-    .status-dot:hover { transform: scale(1.1); }
 
     /* Problem link */
     .col-title { display: flex; align-items: center; gap: 0.5rem; overflow: hidden; }
@@ -272,6 +286,7 @@ type FilterStatus = 'All' | Status;
       overflow: hidden;
       text-overflow: ellipsis;
       transition: color 0.12s;
+      font-weight: 600;
     }
     .problem-link:hover { color: var(--accent); }
     .ext-icon { font-size: 0.65rem; color: var(--text-muted); opacity: 0; transition: opacity 0.12s; }
@@ -279,17 +294,17 @@ type FilterStatus = 'All' | Status;
     .has-notes { font-size: 0.7rem; flex-shrink: 0; }
 
     /* Diff tag */
-    .diff-tag { font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 5px; font-weight: 600; }
+    .diff-tag { font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 6px; font-weight: 600; border: 1px solid transparent; }
     .diff-tag.easy { background: var(--green-subtle); color: var(--green); }
     .diff-tag.medium { background: var(--yellow-subtle); color: var(--yellow); }
     .diff-tag.hard { background: var(--red-subtle); color: var(--red); }
 
     /* Action buttons */
-    .action-btns { display: flex; gap: 4px; align-items: center; }
+    .action-btns { display: flex; gap: 6px; align-items: center; }
     .action-btn {
       width: 28px;
       height: 28px;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: transparent;
       cursor: pointer;
@@ -298,10 +313,10 @@ type FilterStatus = 'All' | Status;
       align-items: center;
       justify-content: center;
       color: var(--text-muted);
-      transition: all 0.12s;
+      transition: all 0.2s ease;
     }
-    .action-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
-    .action-btn.done.active { background: var(--green-subtle); color: var(--green); border-color: var(--green); }
+    .action-btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--accent); }
+    .action-btn.done.active { background: var(--green); color: #ffffff; border-color: var(--green); }
     .action-btn.inprog.active { background: var(--yellow-subtle); color: var(--yellow); border-color: var(--yellow); }
     .action-btn.revisit.active { background: var(--purple-subtle); color: var(--purple); border-color: var(--purple); }
     .action-btn.notes.active { background: var(--accent-subtle); color: var(--accent); border-color: var(--accent); }
@@ -311,14 +326,15 @@ type FilterStatus = 'All' | Status;
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       color: var(--text-primary);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-family: 'JetBrains Mono', monospace;
       padding: 0.6rem 0.75rem;
       resize: vertical;
       outline: none;
       box-sizing: border-box;
+      transition: all 0.2s;
     }
     .notes-input:focus { border-color: var(--accent); }
     .solved-at { font-size: 0.68rem; color: var(--text-muted); margin: 0.25rem 0 0; }

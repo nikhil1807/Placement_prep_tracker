@@ -18,13 +18,19 @@ import { ThemeService } from '../../services/theme.service';
         </div>
       </div>
       <div class="header-right">
-        <button
-          class="icon-btn theme-btn"
-          (click)="theme.toggle()"
-          [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
-          [title]="theme.isDark() ? 'Light mode' : 'Dark mode'">
-          {{ theme.isDark() ? '☀️' : '🌙' }}
-        </button>
+        <div class="header-actions">
+          <a href="/timer" target="_blank" class="timer-link" title="Open Focus Timer in new tab">
+            <span class="timer-icon">⏱️</span>
+            <span class="timer-text">Focus Timer</span>
+          </a>
+          <button
+            class="icon-btn theme-btn"
+            (click)="theme.toggle()"
+            [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+            [title]="theme.isDark() ? 'Light mode' : 'Dark mode'">
+            {{ theme.isDark() ? '☀️' : '🌙' }}
+          </button>
+        </div>
         <div class="header-stats">
           <div class="stat-pill easy">
             <span class="pill-label">Easy</span>
@@ -61,7 +67,28 @@ import { ThemeService } from '../../services/theme.service';
       backdrop-filter: blur(12px);
     }
     .header-left { display: flex; align-items: center; gap: 1rem; }
-    .header-right { display: flex; align-items: center; gap: 0.75rem; }
+    .header-right { display: flex; align-items: center; gap: 1.5rem; }
+    .header-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .timer-link {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      transition: all 0.2s;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .timer-link:hover {
+      background: var(--accent-subtle);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
     .icon-btn {
       background: transparent;
       border: 1px solid var(--border);

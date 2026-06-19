@@ -1,5 +1,6 @@
 import { Component, inject, input, output, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { TrackerService } from '../../services/tracker.service';
 import { Category } from '../../models/dsa.models';
 
@@ -9,7 +10,7 @@ import { Category } from '../../models/dsa.models';
   imports: [CommonModule],
   template: `
     <div class="dashboard">
-      <button class="back-btn" (click)="back.emit()">← All Categories</button>
+      <button class="back-btn" (click)="goBack()">← All Categories</button>
 
       <div class="dash-hero">
         <h2 class="dash-title">{{ category() }} Progress</h2>
@@ -68,7 +69,7 @@ import { Category } from '../../models/dsa.models';
       </div>
 
       <div class="topics-section">
-        @if (isSystemDesign()) {
+        @if (isDualTrack()) {
           <div class="track-container">
             <div class="track-column">
               <h3 class="section-title learning-title">📖 Learning Path</h3>
@@ -99,7 +100,7 @@ import { Category } from '../../models/dsa.models';
     </div>
 
     <ng-template #topicCard let-topic="topic">
-      <button class="topic-card" (click)="topicClicked.emit(topic.id)">
+      <button class="topic-card" (click)="exploreTopic(topic.id)">
         <div class="tc-top">
           <span class="tc-icon">{{ topic.icon }}</span>
           <span class="tc-pct" [class.complete]="getStats(topic.id).done === getStats(topic.id).total && getStats(topic.id).total > 0">{{ getStats(topic.id).total > 0 ? (getStats(topic.id).done / getStats(topic.id).total * 100 | number:'1.0-0') : 0 }}%</span>
@@ -211,6 +212,7 @@ import { Category } from '../../models/dsa.models';
 })
 export class StatsDashboardComponent {
   private tracker = inject(TrackerService);
+  private router = inject(Router);
 
   category = input.required<Category>();
   topicClicked = output<string>();
@@ -219,7 +221,7 @@ export class StatsDashboardComponent {
   categoryTopics = computed(() => this.tracker.getTopicsByCategory(this.category()));
   stats = computed(() => this.tracker.getCategoryDetailStats(this.category()));
   
-  isSystemDesign = computed(() => this.category() === 'System Design');
+  isDualTrack = computed(() => this.category() === 'System Design' || this.category() === 'AI Engineering' || this.category() === 'Angular' || this.category() === 'DevOps & CI/CD');
   learningTopics = computed(() => this.categoryTopics().filter(t => t.subType === 'learning'));
   practiceTopics = computed(() => this.categoryTopics().filter(t => t.subType === 'practice'));
 
@@ -232,4 +234,12 @@ export class StatsDashboardComponent {
   hardPct = () => { const s = this.stats(); return s.hard > 0 ? (s.hardDone / s.hard) * 100 : 0; };
 
   getStats(topicId: string) { return this.tracker.getTopicStats(topicId); }
+
+  exploreTopic(topicId: string) {
+    this.router.navigate(['/category', this.category(), 'topic', topicId]);
+  }
+
+  goBack() {
+    this.router.navigate(['/']);
+  }
 }

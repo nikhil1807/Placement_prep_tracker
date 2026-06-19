@@ -1,6 +1,6 @@
 export type Difficulty = 'Easy' | 'Medium' | 'Hard';
 export type Status = 'todo' | 'in-progress' | 'done' | 'revisit';
-export type Category = 'DSA' | 'System Design' | 'AI Engineering' | 'DBMS/SQL' | 'Angular' | 'JavaScript/TypeScript' | 'Python';
+export type Category = 'DSA' | 'System Design' | 'AI Engineering' | 'DBMS/SQL' | 'Angular' | 'JavaScript/TypeScript' | 'Python' | 'DevOps & CI/CD';
 
 export interface Problem {
   id: string;

@@ -1,8 +1,9 @@
 import { Component, inject, input, output, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TrackerService } from '../../services/tracker.service';
-import { Problem, Status, Difficulty } from '../../models/dsa.models';
+import { Problem, Status, Difficulty, Category } from '../../models/dsa.models';
 
 type FilterDifficulty = 'All' | Difficulty;
 type FilterStatus = 'All' | Status;
@@ -14,7 +15,7 @@ type FilterStatus = 'All' | Status;
   template: `
     @if (topic()) {
       <div class="problem-list">
-        <button class="back-btn" (click)="back.emit()">← Back to Topics</button>
+        <button class="back-btn" (click)="goBack()">← Back to {{ category() }}</button>
 
         <!-- Topic Header -->
         <div class="topic-header">
@@ -327,9 +328,12 @@ type FilterStatus = 'All' | Status;
 })
 export class ProblemListComponent {
   private tracker = inject(TrackerService);
+  private router = inject(Router);
 
+  category = input.required<Category>();
   topicId = input.required<string>();
   back = output<void>();
+
   topic = computed(() => this.tracker.topics().find(t => t.id === this.topicId()));
   stats = computed(() => this.tracker.getTopicStats(this.topicId()));
   progressPct = computed(() => {
@@ -353,6 +357,10 @@ export class ProblemListComponent {
       return diffOk && statOk;
     });
   });
+
+  goBack() {
+    this.router.navigate(['/category', this.category()]);
+  }
 
   statusLabel(s: string): string {
     return { 'todo': 'Todo', 'in-progress': 'In Progress', 'done': 'Done', 'revisit': 'Revisit', 'All': 'All' }[s] ?? s;

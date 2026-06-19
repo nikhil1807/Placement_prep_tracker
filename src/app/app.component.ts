@@ -1,37 +1,27 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterOutlet, Router } from '@angular/router';
 import { HeaderComponent } from './components/header/header.component';
-import { ProblemListComponent } from './components/problem-list/problem-list.component';
-import { StatsDashboardComponent } from './components/stats-dashboard/stats-dashboard.component';
-import { CategoryDashboardComponent } from './components/category-dashboard/category-dashboard.component';
-import { Category } from './models/dsa.models';
+import { StudyAssistantComponent } from './components/study-assistant/study-assistant.component';
+import { CatBuddyComponent } from './components/cat-buddy/cat-buddy.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
     CommonModule,
+    RouterOutlet,
     HeaderComponent,
-    ProblemListComponent,
-    StatsDashboardComponent,
-    CategoryDashboardComponent,
+    StudyAssistantComponent,
+    CatBuddyComponent
   ],
   template: `
     <app-header (goHome)="goHome()" />
     <main class="main-content">
-      @if (activeTopic()) {
-        <app-problem-list
-          [topicId]="activeTopic()!"
-          (back)="backToCategory()" />
-      } @else if (activeCategory()) {
-        <app-stats-dashboard
-          [category]="activeCategory()!"
-          (topicClicked)="selectTopic($event)"
-          (back)="goHome()" />
-      } @else {
-        <app-category-dashboard (categorySelected)="exploreCategory($event)" />
-      }
+      <router-outlet />
     </main>
+    <app-study-assistant></app-study-assistant>
+    <app-cat-buddy />
   `,
   styles: [`
     :host { display: block; }
@@ -39,24 +29,9 @@ import { Category } from './models/dsa.models';
   `]
 })
 export class AppComponent {
-  activeCategory = signal<Category | null>(null);
-  activeTopic = signal<string | null>(null);
-
-  exploreCategory(category: Category) {
-    this.activeCategory.set(category);
-    this.activeTopic.set(null);
-  }
-
-  selectTopic(id: string) {
-    this.activeTopic.set(id);
-  }
-
-  backToCategory() {
-    this.activeTopic.set(null);
-  }
+  private router = inject(Router);
 
   goHome() {
-    this.activeCategory.set(null);
-    this.activeTopic.set(null);
+    this.router.navigate(['/']);
   }
 }

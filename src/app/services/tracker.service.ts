@@ -1,4 +1,5 @@
 import { Injectable, signal, computed } from '@angular/core';
+import { Subject } from 'rxjs';
 import { Topic, Problem, Status, TopicStats, Category, CategoryStats } from '../models/dsa.models';
 import { DSA_DATA } from '../data/dsa-problems.data';
 import { SYSTEM_DESIGN_DATA } from '../data/system-design-problems.data';
@@ -6,12 +7,16 @@ import { DBMS_SQL_DATA } from '../data/dbms-sql-problems.data';
 import { ANGULAR_DATA } from '../data/angular-problems.data';
 import { JAVASCRIPT_TYPESCRIPT_DATA } from '../data/javascript-typescript-problems.data';
 import { PYTHON_DATA } from '../data/python-problems.data';
+import { AI_ENGINEERING_DATA } from '../data/ai-engineering.data';
+import { DEVOPS_DATA } from '../data/devops-problems.data';
 
 const STORAGE_KEY = 'dsa-tracker-state';
 
 const ALL_DATA = [
   ...DSA_DATA,
   ...SYSTEM_DESIGN_DATA,
+  ...AI_ENGINEERING_DATA,
+  ...DEVOPS_DATA,
   ...DBMS_SQL_DATA,
   ...ANGULAR_DATA,
   ...JAVASCRIPT_TYPESCRIPT_DATA,
@@ -23,6 +28,29 @@ export class TrackerService {
   private _topics = signal<Topic[]>(this.loadFromStorage());
 
   readonly topics = this._topics.asReadonly();
+  readonly problemSolved$ = new Subject<Problem>();
+
+  readonly activityLog = computed(() => {
+    const topics = this._topics();
+    const log: Record<string, { date: Date, count: number, items: {title: string, category: Category}[] }> = {};
+    
+    for (const t of topics) {
+      for (const p of t.problems) {
+        if (p.status === 'done' && p.solvedAt) {
+          const d = new Date(p.solvedAt);
+          // Use YYYY-MM-DD as key
+          const dateStr = d.toISOString().split('T')[0];
+          if (!log[dateStr]) {
+            log[dateStr] = { date: d, count: 0, items: [] };
+          }
+          log[dateStr].count++;
+          log[dateStr].items.push({ title: p.title, category: t.category });
+        }
+      }
+    }
+    
+    return Object.values(log).sort((a, b) => b.date.getTime() - a.date.getTime());
+  });
 
   readonly overallStats = computed(() => {
     const topics = this._topics();
@@ -61,21 +89,30 @@ export class TrackerService {
   }
 
   updateProblemStatus(topicId: string, problemId: string, status: Status): void {
+    let newlySolvedProblem: Problem | null = null;
     this._topics.update(topics =>
       topics.map(t =>
         t.id !== topicId ? t : {
           ...t,
-          problems: t.problems.map(p =>
-            p.id !== problemId ? p : {
-              ...p,
-              status,
-              solvedAt: status === 'done' ? new Date().toISOString() : p.solvedAt
+          problems: t.problems.map(p => {
+            if (p.id !== problemId) return p;
+            
+            const updatedP = { ...p, status };
+            if (status === 'done' && p.status !== 'done') {
+              updatedP.solvedAt = new Date().toISOString();
+              newlySolvedProblem = updatedP;
+            } else if (status !== 'done') {
+              delete updatedP.solvedAt;
             }
-          )
+            return updatedP;
+          })
         }
       )
     );
     this.saveToStorage();
+    if (newlySolvedProblem) {
+      this.problemSolved$.next(newlySolvedProblem);
+    }
   }
 
   updateProblemNotes(topicId: string, problemId: string, notes: string): void {
@@ -89,14 +126,6 @@ export class TrackerService {
         }
       )
     );
-    this.saveToStorage();
-  }
-
-  resetAll(): void {
-    this._topics.set(ALL_DATA.map(t => ({
-      ...t,
-      problems: t.problems.map(p => ({ ...p, status: 'todo' as Status, notes: '', solvedAt: undefined }))
-    })));
     this.saveToStorage();
   }
 
@@ -122,7 +151,7 @@ export class TrackerService {
   }
 
   getAllCategoryStats(): CategoryStats[] {
-    const categories: Category[] = ['DSA', 'System Design', 'DBMS/SQL', 'Angular', 'JavaScript/TypeScript', 'Python'];
+    const categories: Category[] = ['DSA', 'System Design', 'AI Engineering', 'DevOps & CI/CD', 'DBMS/SQL', 'Angular', 'JavaScript/TypeScript', 'Python'];
     return categories.map(cat => this.getCategoryStats(cat));
   }
 
@@ -147,6 +176,39 @@ export class TrackerService {
       }
     }
     return { total, done, inProgress, revisit, easy, medium, hard, easyDone, mediumDone, hardDone };
+  }
+
+  getRecommendation(): { category: Category, topic: Topic, problem: Problem, reason: string } | null {
+    const categories: Category[] = ['DSA', 'System Design', 'AI Engineering', 'DevOps & CI/CD', 'DBMS/SQL', 'Angular', 'JavaScript/TypeScript', 'Python'];
+    
+    // 1. Prioritize anything marked "in-progress" globally
+    for (const cat of categories) {
+      const topics = this.getTopicsByCategory(cat).sort((a, b) => (a.order || 0) - (b.order || 0));
+      for (const topic of topics) {
+        const inProg = topic.problems.find(p => p.status === 'in-progress');
+        if (inProg) return { category: cat, topic, problem: inProg, reason: 'Continue where you left off' };
+      }
+    }
+
+    // 2. Next, suggest items marked for "revisit"
+    for (const cat of categories) {
+      const topics = this.getTopicsByCategory(cat).sort((a, b) => (a.order || 0) - (b.order || 0));
+      for (const topic of topics) {
+        const revisit = topic.problems.find(p => p.status === 'revisit');
+        if (revisit) return { category: cat, topic, problem: revisit, reason: 'Time to review' };
+      }
+    }
+
+    // 3. Finally, find the next sequential "todo" item
+    for (const cat of categories) {
+      const topics = this.getTopicsByCategory(cat).sort((a, b) => (a.order || 0) - (b.order || 0));
+      for (const topic of topics) {
+        const todo = topic.problems.find(p => p.status === 'todo');
+        if (todo) return { category: cat, topic, problem: todo, reason: 'Next up in your curriculum' };
+      }
+    }
+
+    return null; // Everything is done!
   }
 
   private loadFromStorage(): Topic[] {
